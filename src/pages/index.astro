@@ -107,26 +107,26 @@ const popularEquipment = [
     header .phone.phone-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:var(--lime);color:#071013;font-size:.85rem;font-weight:600;transition:.2s}
     header .phone.phone-cta:hover{background:#efffb0;transform:translateY(-2px)}
     .phone-cta svg,.call-band-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .hero.hero-call{min-height:800px;flex-direction:column;align-items:stretch;justify-content:flex-end}
+    .hero.hero-call{min-height:0;height:100vh;height:100svh;min-height:560px;max-height:880px;flex-direction:column;align-items:stretch;justify-content:flex-end}
     .hero.hero-call:before{background:linear-gradient(180deg,rgba(6,16,20,.7) 0%,rgba(6,16,20,.45) 45%,rgba(6,16,20,.85) 100%)}
-    .hero.hero-call .hero-content{flex-grow:1;display:flex;flex-direction:column;justify-content:center;padding:150px 0 56px}
+    .hero.hero-call .hero-content{flex-grow:1;display:flex;flex-direction:column;justify-content:center;padding:96px 0 32px}
     .hero.hero-call .eyebrow{display:block;color:var(--lime);font-size:.72rem;font-weight:600;letter-spacing:.12em}
-    .hero.hero-call h1{margin:20px 0 0;font-size:clamp(3rem,6vw,5.4rem);letter-spacing:-.065em;line-height:.98;max-width:900px}
-    .hero.hero-call p{max-width:540px;color:rgba(246,247,242,.82)}
+    .hero.hero-call h1{margin:14px 0 0;font-size:clamp(2.4rem,4.2vw,3.8rem);letter-spacing:-.06em;line-height:1.02;max-width:760px}
+    .hero.hero-call p{margin-top:14px;max-width:520px;font-size:1rem;line-height:1.55;color:rgba(246,247,242,.82)}
     .call-band{position:relative;z-index:2;display:block;background:var(--lime);color:#071013;transition:background .2s}
     .call-band:hover{background:#efffb0}
-    .call-band-inner{min-height:140px;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding:24px 0}
+    .call-band-inner{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:18px 0}
     .call-band-copy{display:flex;flex-direction:column;gap:6px}
     .call-band-copy small{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
     .call-band-copy span{font-size:1.05rem;font-weight:500}
     .call-band-number{display:flex;align-items:center;gap:24px}
-    .call-band-icon{display:flex;flex-shrink:0;width:72px;height:72px;border-radius:50%;background:#071013;color:var(--lime);align-items:center;justify-content:center}
+    .call-band-icon{display:flex;flex-shrink:0;width:64px;height:64px;border-radius:50%;background:#071013;color:var(--lime);align-items:center;justify-content:center}
     .call-band-icon svg{width:30px;height:30px}
-    .call-band-number strong{font-size:clamp(2rem,4.4vw,3.8rem);font-weight:700;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+    .call-band-number strong{font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:700;letter-spacing:-.05em;line-height:1;white-space:nowrap}
     .call-band-number b{font-size:2.4rem;font-weight:500;transition:transform .2s}
     .call-band:hover .call-band-number b{transform:translateX(6px)}
-    @media(max-width:850px){.hero.hero-call{min-height:720px}.hero.hero-call .hero-content{padding:130px 0 44px}.hero.hero-call h1{font-size:3.2rem;line-height:1.02}}
-    @media(max-width:560px){.hero.hero-call{min-height:0}.hero.hero-call h1{font-size:2.6rem}.call-band-inner{min-height:0;padding:20px 0}.call-band-number{gap:14px}.call-band-icon{width:52px;height:52px}.call-band-icon svg{width:24px;height:24px}.call-band-number strong{font-size:1.75rem}.call-band-number b{display:none}}
+    @media(max-width:850px){.hero.hero-call .hero-content{padding:88px 0 28px}.hero.hero-call h1{font-size:2.6rem}}
+    @media(max-width:560px){.hero.hero-call{min-height:520px}.hero.hero-call .hero-content{padding:80px 0 20px}.hero.hero-call h1{font-size:2.1rem}.hero.hero-call p{font-size:.95rem}.call-band-copy span{display:none}.call-band-inner{min-height:0;padding:16px 0}.call-band-number{gap:14px}.call-band-icon{width:52px;height:52px}.call-band-icon svg{width:24px;height:24px}.call-band-number strong{font-size:1.75rem}.call-band-number b{display:none}}
     @media(prefers-reduced-motion:reduce){.phone-cta,.call-band,.call-band-number b{transition:none}}
   </style>
 </BaseLayout>
