@@ -1,0 +1,58 @@
+---
+// Limonkowy pasek z numerem telefonu. Rozwija się jak kurtyna od prawej do lewej,
+// gdy pojawi się na ekranie (raz). Style bazowe .call-band* są w src/pages/index.astro.
+interface Props {
+  label: string;
+  text: string;
+}
+const { label, text } = Astro.props;
+const phone = '+48 505 370 405';
+const tel = phone.replaceAll(' ', '');
+---
+
+<a class="call-band" href={`tel:${tel}`} aria-label={`Zadzwoń: ${phone}`} data-curtain><span class="wrap call-band-inner"><span class="call-band-copy"><small>{label}</small><span>{text}</span></span><span class="call-band-number"><i class="call-band-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><strong>{phone}</strong><b aria-hidden="true">→</b></span></span></a>
+
+<style is:global>
+  /* Kurtyna (limonkowe tło rozwija się od prawej): tylko gdy działa JS i użytkownik nie ogranicza animacji. Bez JS pasek jest po prostu widoczny. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .call-band[data-curtain] { background: transparent; }
+    .call-band[data-curtain]:hover { background: transparent; }
+    .call-band[data-curtain]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--lime);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .9s cubic-bezier(.77, 0, .18, 1), background .2s;
+    }
+    .call-band[data-curtain]:hover::before { background: #efffb0; }
+    .call-band[data-curtain] .call-band-inner { position: relative; }
+    .call-band[data-curtain] .call-band-copy,
+    .call-band[data-curtain] .call-band-number {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity .5s ease .45s, transform .6s cubic-bezier(.22, 1, .36, 1) .45s;
+    }
+    .call-band[data-curtain] .call-band-number { transition-delay: .6s; }
+    .call-band[data-curtain].is-open::before { transform: scaleX(1); }
+    .call-band[data-curtain].is-open .call-band-copy,
+    .call-band[data-curtain].is-open .call-band-number { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const bands = document.querySelectorAll<HTMLElement>('.call-band[data-curtain]');
+  if (!('IntersectionObserver' in window)) {
+    bands.forEach((band) => band.classList.add('is-open'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-open');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.35 });
+    bands.forEach((band) => observer.observe(band));
+  }
+</script>
