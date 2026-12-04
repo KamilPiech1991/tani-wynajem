@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import MegaMenu from '../components/MegaMenu.astro';
 import CallBand from '../components/CallBand.astro';
+import MobileMenu from '../components/MobileMenu.astro';
 
 const services = [
   ['01 / OSUSZANIE', 'Wynajem osuszaczy', 'Do mieszkań, piwnic, po zalaniu i na budowę.'],
@@ -38,9 +39,10 @@ const popularEquipment = [
 ---
 
 <BaseLayout title="Tani Wynajem — sprzęt do osuszania i klimatyzacji" description="Wynajem osuszaczy, nagrzewnic, wentylatorów, ozonatorów i klimatyzatorów. Warszawa i okolice.">
-  <header><nav class="wrap nav" aria-label="Główna nawigacja"><a class="brand" href="#start"><i class="mark" aria-hidden="true"></i>tani<span>wynajem</span></a><div class="navlinks"><MegaMenu /><a href="#jak">Jak działamy</a><a href="#dlaczego">Dlaczego my</a><a href="/kontakt/">Kontakt</a></div><a class="phone phone-cta" href="tel:+48505370405" aria-label="Zadzwoń: +48 505 370 405"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zadzwoń</a></nav></header>
+  <header><nav class="wrap nav" aria-label="Główna nawigacja"><a class="brand" href="#start"><i class="mark" aria-hidden="true"></i>tani<span>wynajem</span></a><div class="navlinks"><MegaMenu /><a href="#jak">Jak działamy</a><a href="#dlaczego">Dlaczego my</a><a href="/kontakt/">Kontakt</a></div><a class="phone phone-cta" href="tel:+48505370405" aria-label="Zadzwoń: +48 505 370 405"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zadzwoń</a><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></header>
+  <MobileMenu />
   <main>
-    <section class="hero hero-call" id="start"><img src="/hero-osuszanie.png" alt="Technik przygotowuje osuszacz przemysłowy w remontowanym wnętrzu"><div class="wrap hero-content"><div class="eyebrow">Wynajem sprzętu · Warszawa i okolice</div><h1>Suche mury.<br>Spokojna głowa.</h1><p>Osuszanie, ogrzewanie i oczyszczanie powietrza. Jedna rozmowa wystarczy, żeby dobrać sprzęt i umówić dostawę.</p></div><CallBand label="Potrzebujesz sprzętu dzisiaj?" text="Dostawa nawet tego samego dnia · 300 zł za 7 dni" /></section>
+    <section class="hero hero-call" id="start"><img src="/hero-osuszanie.png" alt="Technik przygotowuje osuszacz przemysłowy w remontowanym wnętrzu"><div class="wrap hero-content"><div class="eyebrow">Wynajem sprzętu · Warszawa i okolice</div><h1>Suche mury.<br>Spokojna głowa.</h1><p>Osuszanie, ogrzewanie i oczyszczanie powietrza. Jedna rozmowa wystarczy, żeby dobrać sprzęt i umówić dostawę.</p><div class="hero-actions"><a class="button hero-ask" href="tel:+48505370405"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zapytaj o dostępność</a></div></div><CallBand label="Potrzebujesz sprzętu dzisiaj?" text="Dostawa nawet tego samego dnia · 300 zł za 7 dni" /></section>
     <section class="quick"><div class="wrap quick-grid"><div class="quick-intro"><div class="eyebrow teal">w liczbach</div><h2>Sprzęt, który działa wtedy, gdy liczy się czas.</h2></div><div class="quick-item"><strong>300 zł</strong><span>cena wynajmu urządzenia na 7 dni</span></div><div class="quick-item"><strong>1 dzień</strong><span>dostawa nawet w dniu zamówienia</span></div><div class="quick-item"><strong>5 grup</strong><span>specjalistycznego sprzętu</span></div><div class="quick-item"><strong>0 zł</strong><span>dostawa przy zamówieniu powyżej 500 zł</span></div></div></section>
     <section class="intro"><div class="wrap split"><div><div class="eyebrow teal">bez zbędnych formalności</div><h2>Wypożyczalnia sprzętu dla domu, remontu i firmy.</h2><p>Dobieramy urządzenia do zalania, świeżych tynków, chłodnych hal i dusznych mieszkań. Otrzymujesz sprawny sprzęt, jasne zasady oraz pomoc w uruchomieniu.</p><a class="button" href="#jak">Jak to działa</a></div><div class="photo-card" aria-label="Ilustracja osuszacza przemysłowego"><div class="machine"></div><div class="photo-label">Sprawdzony sprzęt. Proste warunki.</div></div></div></section>
     <section class="popular" id="cennik"><div class="wrap"><div class="popular-head"><div><div class="eyebrow teal">najczęściej wybierane</div><h2 class="section-title">Popularny sprzęt.<br />Jedna prosta cena.</h2></div><p>Każde z poniższych urządzeń wynajmiesz za <strong>300 zł na 7 dni</strong>. Przy dłuższym okresie przygotujemy indywidualną wycenę.</p></div><div class="equipment-table" role="table" aria-label="Najczęściej wybierane urządzenia"><div class="equipment-row equipment-labels" role="row"><span role="columnheader">Urządzenie</span><span role="columnheader">Model</span><span role="columnheader">Główny parametr</span><span role="columnheader">Cena / 7 dni</span><span aria-hidden="true"></span></div>{popularEquipment.map(item => <a class="equipment-row" href={item.href} role="row"><span class="equipment-name" role="cell"><img src={item.image} alt={item.alt} loading="lazy" /><strong>{item.name}</strong></span><span role="cell">{item.model}</span><span role="cell">{item.parameter}</span><span class="equipment-price" role="cell">300 zł</span><span class="equipment-arrow" aria-hidden="true">→</span></a>)}</div><p class="price-note">Ceny dotyczą wynajmu jednego urządzenia. Dostawa gratis przy wartości zamówienia powyżej 500 zł.</p></div></section>
@@ -50,6 +52,7 @@ const popularEquipment = [
     <section class="how" id="jak"><div class="wrap how-grid"><div><div class="eyebrow">prosty proces</div><h2 class="section-title">Od telefonu do suchego wnętrza.</h2><p class="muted">Nie musisz znać parametrów urządzeń. Opowiedz nam, co się dzieje.</p></div><div class="steps"><article class="step"><b>01</b><h3>Opisujesz potrzebę</h3><p>Powiedz, co wymaga osuszenia lub schłodzenia i gdzie znajduje się obiekt.</p></article><article class="step"><b>02</b><h3>Dobieramy sprzęt</h3><p>Proponujemy zestaw oraz czas wynajmu — jasno, bez niespodzianek.</p></article><article class="step"><b>03</b><h3>Odbierasz lub zamawiasz dowóz</h3><p>Sprzęt jest gotowy do pracy; podpowiemy, jak go ustawić.</p></article><article class="cta-step"><h3>Potrzebujesz sprzętu dzisiaj?</h3><p>Zapytaj o dostępność przed przyjazdem.</p><a class="button" href="tel:+48505370405">Zadzwoń do nas</a></article></div></div></section>
     <section class="reasons" id="dlaczego"><div class="wrap reason-grid"><div><div class="eyebrow teal">na dobrych warunkach</div><h2 class="section-title">Mniej wilgoci. Mniej stresu. Więcej kontroli.</h2><p>Wynajem ma być wygodnym rozwiązaniem, a nie kolejnym problemem do załatwienia. Dlatego trzymamy się prostych reguł.</p></div><div class="reasons-list">{reasons.map(([title, copy], index) => <div class="reason"><span class="badge">{String(index + 1).padStart(2, '0')}</span><div><strong>{title}</strong><p>{copy}</p></div></div>)}</div></div></section>
     <section class="contact" id="kontakt"><div class="wrap"><div class="contact-box"><div><div class="eyebrow teal">porozmawiajmy</div><h2>Dobierzmy sprzęt do Twojej sprawy.</h2><p>Zadzwoń lub napisz. W wiadomości podaj rodzaj pomieszczenia, przybliżony metraż i termin — wrócimy z konkretną propozycją.</p><a class="button" href="tel:+48505370405">Zadzwoń teraz</a></div><div class="contact-data"><div><small>telefon</small><a href="tel:+48505370405">+48 505 370 405</a></div><div><small>e-mail</small><a href="mailto:kontakt@tani-wynajem.com.pl">kontakt@tani-wynajem.com.pl</a></div><div><small>obszar działania</small><strong>Warszawa i okolice</strong></div></div></div><footer class="footer"><a class="brand" href="#start"><i class="mark" aria-hidden="true"></i>tani<span>wynajem</span></a><div class="foot-links"><a href="#uslugi">Usługi</a><a href="#jak">Jak działamy</a><a href="/kontakt/">Kontakt</a><a href="#start">Polityka prywatności</a></div><span>© 2026 Tani Wynajem</span></footer></div></section>
+    <a class="float-call" href="tel:+48505370405" aria-label="Zadzwoń: +48 505 370 405"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
   </main>
 
   <style is:global>
@@ -131,5 +134,60 @@ const popularEquipment = [
     @media(max-width:850px){.hero.hero-call .hero-content{padding:88px 0 28px}.hero.hero-call h1{font-size:2.6rem}}
     @media(max-width:560px){.hero.hero-call{min-height:520px}.hero.hero-call .hero-content{padding:80px 0 20px}.hero.hero-call h1{font-size:2.1rem}.hero.hero-call p{font-size:.95rem}.call-band-copy span{display:none}.call-band-inner{min-height:0;padding:16px 0}.call-band-number{gap:14px}.call-band-icon{width:52px;height:52px}.call-band-icon svg{width:24px;height:24px}.call-band-number strong{font-size:1.75rem}.call-band-number b{display:none}}
     @media(prefers-reduced-motion:reduce){.phone-cta,.call-band,.call-band-number b{transition:none}}
+
+    /* Przycisk w hero i pływająca słuchawka (mobile). */
+    .hero.hero-call .hero-actions{margin-top:24px}
+    .hero.hero-call .hero-ask{gap:10px;min-height:52px;padding:0 24px;font-size:.95rem;font-weight:600}
+    .hero-ask svg,.float-call svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .float-call{display:none}
+    @media(max-width:850px){
+      .float-call{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:var(--lime);color:#071013;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(24px) scale(.8);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.22,1,.36,1)}
+      .float-call svg{width:26px;height:26px}
+      .float-call.is-visible{opacity:1;transform:none;pointer-events:auto}
+    }
+    @media(max-width:560px){.hero.hero-call .hero-actions{margin-top:18px}.hero.hero-call .hero-ask{min-height:48px;font-size:.9rem}}
+    @media(prefers-reduced-motion:reduce){.float-call{transition:none}}
   </style>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  // Pływająca słuchawka na mobile: pokazuje się zaraz po rozpoczęciu przewijania.
+  const floatCall = document.querySelector('.float-call');
+  const toggleFloat = () => floatCall?.classList.toggle('is-visible', window.scrollY > 40);
+  toggleFloat();
+  window.addEventListener('scroll', toggleFloat, { passive: true });
+
+  // Animacje przy przewijaniu (wyłączone przy prefers-reduced-motion).
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.hero-call .hero-content > *', { y: 28, opacity: 0, duration: .8, ease: 'power3.out', stagger: .1, delay: .1 });
+    gsap.from('.hero-call > img', { scale: 1.08, duration: 1.6, ease: 'power2.out' });
+
+    const reveal = (selector: string, vars: gsap.TweenVars = {}) => {
+      gsap.utils.toArray<HTMLElement>(selector).forEach((el) => {
+        gsap.from(el, { y: 40, opacity: 0, duration: .8, ease: 'power3.out', ...vars, scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+      });
+    };
+    reveal('main section:not(.hero) .eyebrow, main section:not(.hero) h2');
+    reveal('.intro p, .popular-head p, .services-head p, .how .muted, .reason-grid > div > p, .contact p');
+
+    const batch = (selector: string) => {
+      gsap.set(selector, { y: 48, opacity: 0 });
+      ScrollTrigger.batch(selector, {
+        start: 'top 92%', once: true,
+        onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: .7, ease: 'power3.out', stagger: .08, overwrite: true }),
+      });
+    };
+    batch('.quick-item');
+    batch('.equipment-row:not(.equipment-labels)');
+    batch('.service');
+    batch('.step, .cta-step');
+    batch('.reason');
+    batch('.contact-data > div');
+
+    gsap.from('.photo-card', { scale: .94, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.photo-card', start: 'top 85%', once: true } });
+  });
+</script>
 </BaseLayout>

@@ -1,0 +1,131 @@
+---
+// Menu mobilne: panel wysuwany od prawej do lewej. Otwierany przyciskiem z id="menu-toggle" w nagłówku.
+const services = [
+  ['Wynajem osuszaczy', '/wynajem-osuszaczy-powietrza-warszawa/'],
+  ['Wynajem nagrzewnic', '/wynajem-nagrzewnic-warszawa/'],
+  ['Wynajem wentylatorów', '/wynajem-wentylatorow-warszawa/'],
+  ['Ozonatory', '/wynajem-ozonatorow-powietrza-warszawa/'],
+  ['Klimatyzatory', '/wynajem-klimatyzatorow-warszawa/'],
+  ['Pomiary wilgotności', '/pomiary-wilgotnosci-i-ekspertyzy/'],
+  ['Lokalizacja wycieków', '/lokalizacja-wyciekow-i-zalan/']
+];
+const links = [
+  ['Jak działamy', '/#jak'],
+  ['Dlaczego my', '/#dlaczego'],
+  ['Kontakt', '/kontakt/']
+];
+const phone = '+48 505 370 405';
+---
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mm-backdrop" data-menu-close></div>
+  <aside class="mm-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mm-head">
+      <a class="brand" href="/"><i class="mark" aria-hidden="true"></i>tani<span>wynajem</span></a>
+      <button class="mm-close" type="button" aria-label="Zamknij menu" data-menu-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <nav class="mm-nav" aria-label="Menu mobilne">
+      <small class="mm-label">Usługi</small>
+      <ul class="mm-services">
+        {services.map(([title, href], i) => <li style={`--i:${i}`}><a href={href} data-menu-link>{title}<span aria-hidden="true">→</span></a></li>)}
+      </ul>
+      <ul class="mm-links">
+        {links.map(([title, href], i) => <li style={`--i:${i + services.length}`}><a href={href} data-menu-link>{title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="mm-foot">
+      <a class="mm-call" href={`tel:${phone.replaceAll(' ', '')}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+        <span><small>Zadzwoń teraz</small>{phone}</span>
+      </a>
+      <a class="mm-mail" href="mailto:kontakt@tani-wynajem.com.pl">kontakt@tani-wynajem.com.pl</a>
+      <p class="mm-area">Warszawa i okolice</p>
+    </div>
+  </aside>
+</div>
+
+<style is:global>
+  .menu-toggle{display:none}
+  @media(max-width:850px){
+    .menu-toggle{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.3);color:#f6f7f2;cursor:pointer}
+    .menu-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .nav .phone-cta{margin-left:auto}
+    .nav{gap:10px}
+  }
+  .mobile-menu[hidden]{display:none}
+  .mobile-menu{position:fixed;inset:0;z-index:100}
+  .mm-backdrop{position:absolute;inset:0;background:rgba(3,10,13,.6);opacity:0;transition:opacity .35s ease}
+  .mm-panel{position:absolute;top:0;right:0;bottom:0;width:min(88vw,400px);display:flex;flex-direction:column;background:#0b1c24;color:#f6f7f2;border-left:1px solid rgba(217,255,66,.25);transform:translateX(100%);transition:transform .45s cubic-bezier(.77,0,.18,1);overflow-y:auto}
+  .mobile-menu.is-open .mm-backdrop{opacity:1}
+  .mobile-menu.is-open .mm-panel{transform:none}
+  .mm-head{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .mm-close{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.3);color:#f6f7f2;cursor:pointer}
+  .mm-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .mm-nav{padding:22px 20px 8px}
+  .mm-label{display:block;margin-bottom:6px;color:var(--lime);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .mm-nav ul{list-style:none;margin:0;padding:0}
+  .mm-nav li{opacity:0;transform:translateX(24px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);transition-delay:calc(.12s + var(--i) * .035s)}
+  .mobile-menu.is-open .mm-nav li{opacity:1;transform:none}
+  .mm-services a{display:flex;align-items:center;justify-content:space-between;min-height:50px;border-bottom:1px solid rgba(255,255,255,.1);font-size:1.12rem;font-weight:500;letter-spacing:-.02em}
+  .mm-services a span{color:var(--lime);transition:transform .2s}
+  .mm-services a:hover span{transform:translateX(4px)}
+  .mm-links{margin-top:18px!important;display:flex;flex-wrap:wrap;gap:8px}
+  .mm-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.22);font-size:.9rem;font-weight:500}
+  .mm-links a:hover{border-color:var(--lime);color:var(--lime)}
+  .mm-foot{margin-top:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .mm-call{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--lime);color:#071013}
+  .mm-call svg{flex-shrink:0;width:44px;height:44px;padding:11px;border-radius:50%;background:#071013;color:var(--lime);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+  .mm-call span{display:flex;flex-direction:column;font-size:1.45rem;font-weight:700;letter-spacing:-.04em;line-height:1.05}
+  .mm-call small{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .mm-mail{font-size:.9rem;color:#d2d9d9;text-decoration:underline;text-underline-offset:3px}
+  .mm-area{margin:0;font-size:.8rem;color:#8d9a9c}
+  body.menu-open{overflow:hidden}
+  @media(prefers-reduced-motion:reduce){.mm-panel,.mm-backdrop,.mm-nav li{transition:none}}
+</style>
+
+<script>
+  const menu = document.getElementById('mobile-menu');
+  const toggle = document.getElementById('menu-toggle');
+  if (menu && toggle) {
+    const panel = menu.querySelector<HTMLElement>('.mm-panel')!;
+    const focusables = () => [...panel.querySelectorAll<HTMLElement>('a[href], button')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const open = () => {
+      menu.hidden = false;
+      document.body.classList.add('menu-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+      focusables()[1]?.focus();
+    };
+    const close = () => {
+      menu.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      window.setTimeout(() => { menu.hidden = true; }, reduce ? 0 : 450);
+      toggle.focus();
+    };
+
+    toggle.addEventListener('click', open);
+    menu.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', close));
+    menu.querySelectorAll('[data-menu-link]').forEach((el) => el.addEventListener('click', () => {
+      menu.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+    }));
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') {
+        const items = focusables();
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.matchMedia('(min-width: 851px)').addEventListener('change', (e) => { if (e.matches && !menu.hidden) close(); });
+  }
+</script>
