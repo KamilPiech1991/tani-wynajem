@@ -1,0 +1,47 @@
+---
+// Formularz zgłoszenia (Netlify Forms). Działa na stronie statycznej — Netlify wykrywa go przy buildzie.
+interface Props { id?: string }
+const { id = 'zgloszenie' } = Astro.props;
+---
+
+<form class="night-form" id={id} name="zgloszenie" method="POST" action="/dziekujemy/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="zgloszenie" />
+  <p class="nf-hidden"><label>Nie wypełniaj tego pola: <input name="bot-field" /></label></p>
+  <div class="nf-head">
+    <span class="nf-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="#071013" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+    <div>
+      <strong>Piszesz w nocy?</strong>
+      <span>Zostaw zgłoszenie — oddzwonimy do 9:00 rano.</span>
+    </div>
+  </div>
+  <div class="nf-grid">
+    <label>Imię<input name="imie" type="text" autocomplete="given-name" placeholder="np. Anna" required /></label>
+    <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 100 200" required /></label>
+    <label class="nf-wide">Adres lub dzielnica<input name="adres" type="text" autocomplete="street-address" placeholder="np. Warszawa, Mokotów" /></label>
+    <label class="nf-wide">Czego potrzebujesz?<textarea name="wiadomosc" rows="3" placeholder="np. zalanie łazienki, ok. 15 m², potrzebny osuszacz"></textarea></label>
+  </div>
+  <button class="nf-submit" type="submit">Wyślij zgłoszenie <span aria-hidden="true">→</span></button>
+  <p class="nf-note">Wolisz porozmawiać od razu? <a href="tel:+48505370405">+48 505 370 405</a></p>
+</form>
+
+<style is:global>
+  .night-form{padding:30px;background:#0b1c24;color:#f6f7f2;border:1px solid rgba(217,255,66,.28)}
+  .nf-hidden{position:absolute;left:-9999px}
+  .nf-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .nf-moon{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#d9ff42;color:#071013}
+  .nf-moon svg{display:block;width:22px;height:22px}
+  .nf-head strong{display:block;font-size:1.3rem;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+  .nf-head div span{display:block;margin-top:3px;color:#c7d0d1;font-size:.92rem}
+  .nf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .nf-wide{grid-column:1 / -1}
+  .night-form label{display:block;color:#aeb9ba;font-size:.76rem;font-weight:500}
+  .night-form input,.night-form textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:13px 14px;border:1px solid rgba(255,255,255,.18);background:#061014;color:#f6f7f2;font:inherit;font-size:.9rem;outline:none;transition:border-color .2s}
+  .night-form input::placeholder,.night-form textarea::placeholder{color:#6f7d80}
+  .night-form input:focus,.night-form textarea:focus{border-color:#d9ff42}
+  .night-form textarea{resize:vertical}
+  .nf-submit{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:50px;padding:0 24px;border:0;background:#d9ff42;color:#071013;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+  .nf-submit:hover{background:#efffb0;transform:translateY(-2px)}
+  .nf-note{margin:14px 0 0;color:#8d9a9c;font-size:.8rem}
+  .nf-note a{color:#d9ff42;font-weight:600}
+  @media(max-width:600px){.night-form{padding:22px}.nf-grid{grid-template-columns:1fr}.nf-submit{width:100%;justify-content:center}}
+</style>

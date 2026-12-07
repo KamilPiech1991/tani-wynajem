@@ -1,0 +1,27 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Dziękujemy | Tani Wynajem" description="Twoje zgłoszenie dotarło. Oddzwonimy do 9:00 rano.">
+  <SiteHeader />
+  <main class="thanks">
+    <div class="thanks-box">
+      <div class="eyebrow">zgłoszenie wysłane</div>
+      <h1>Dziękujemy!<br>Oddzwonimy do 9:00.</h1>
+      <p>Twoje zgłoszenie dotarło. Jeśli piszesz w nocy, oddzwonimy najpóźniej do 9:00 rano. W dzień odezwiemy się najszybciej, jak to możliwe.</p>
+      <div class="thanks-actions"><a class="t-btn" href="tel:+48505370405">Zadzwoń teraz: +48 505 370 405</a><a class="t-link" href="/">Wróć na stronę główną</a></div>
+    </div>
+  </main>
+  <style>
+    :global(body){margin:0;background:#061014;color:#f6f7f2;font-family:"Fixel Text",Verdana,sans-serif}
+    .thanks{min-height:100vh;display:flex;align-items:center;padding:120px 24px 60px;box-sizing:border-box}
+    .thanks-box{width:min(760px,100%);margin:auto}
+    .eyebrow{color:#d9ff42;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+    h1{margin:16px 0 0;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:500;letter-spacing:-.06em;line-height:1}
+    p{max-width:560px;margin:22px 0 0;color:#c7d0d1;font-size:1.05rem;line-height:1.6}
+    .thanks-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:32px}
+    .t-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;background:#d9ff42;color:#071013;font-weight:600;text-decoration:none}
+    .t-link{color:#f6f7f2;text-decoration:underline;text-underline-offset:4px}
+  </style>
+</BaseLayout>
