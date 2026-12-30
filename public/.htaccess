@@ -1,0 +1,32 @@
+# Ustawienia serwera Apache/LiteSpeed. Netlify pomija ten plik.
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# HTTPS. Gdy przed serwerem stoi proxy, decyduje jego nagłówek (bez tego groziłaby pętla przekierowań).
+RewriteCond %{HTTP:X-Forwarded-Proto} =http
+RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} =""
+RewriteCond %{HTTP:X-Forwarded-For} =""
+RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,L]
+
+# Jeden adres: bez www.
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,L]
+
+# Stare adresy z WordPressa: podstrony lokalne (Legionowo, Piaseczno, Pruszków, Wołomin/Ząbki) i blog.
+RewriteRule ^wynajem-(osuszaczy-powietrza|klimatyzatorow|nagrzewnic|wentylatorow|ozonatorow-powietrza)-(?!warszawa/?$)[a-z-]+/?$ https://tani-wynajem.com.pl/wynajem-$1-warszawa/ [R=301,L]
+RewriteRule ^(blog|elementor-hf)(/.*)?$ https://tani-wynajem.com.pl/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
