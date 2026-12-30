@@ -1,0 +1,13 @@
+---
+import RentalPage from '../components/RentalPage.astro';
+import * as uslugi from '../data/uslugi';
+import { stronyLokalne } from '../data/lokalne';
+
+export function getStaticPaths() {
+  return stronyLokalne.map(({ adres, usluga, tresc }) => ({ params: { lokalna: adres }, props: { usluga, tresc } }));
+}
+
+const { usluga, tresc } = Astro.props;
+---
+
+<RentalPage {...uslugi[usluga]} {...tresc} />

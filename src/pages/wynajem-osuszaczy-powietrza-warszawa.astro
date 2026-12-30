@@ -1,28 +1,7 @@
 ---
 import RentalPage from '../components/RentalPage.astro';
+import { osuszacze } from '../data/uslugi';
+import { linkiLokalne } from '../data/lokalne';
 ---
 
-<RentalPage
-  heroImage="/hero/osuszacze.jpg"
-  heroImageAlt="Uśmiechnięty technik przy osuszaczu powietrza w jasnym mieszkaniu"
-  heroImageMobilePosition="72% center"
-  title="Wynajem osuszaczy powietrza"
-  label="Wynajem osuszaczy"
-  intro="Profesjonalne osuszacze do mieszkań, po zalaniu, świeżych tynków i dużych powierzchni. Dobierzemy zestaw do skali problemu."
-  overview="Nadmierna wilgoć nie musi zatrzymać remontu ani codziennego życia. Wypożyczamy wydajne osuszacze i pomagamy dobrać urządzenie do kubatury, temperatury oraz rodzaju zawilgocenia."
-  price="300 zł / 7 dni"
-  model="TTK 170 S"
-  models={[
-    { name: 'Trotec TTK 380 ECO', capacity: '80 l / 24 h', airflow: '1000 m³/h', use: 'budowa', image: '/equipment/models/ttk-380-eco.jpg' },
-    { name: 'Trotec TTK 350 S', capacity: '70 l / 24 h', airflow: '1000 m³/h', use: 'budowa', image: '/equipment/models/ttk-350-s.jpg' },
-    { name: 'Trotec TTK 170 S', capacity: '50 l / 24 h', airflow: '580 m³/h', use: 'budowa', image: '/equipment/models/ttk-170-s.jpg' },
-    { name: 'Trotec TTK 165 ECO', capacity: '50 l / 24 h', airflow: '350 m³/h', use: 'zalanie', image: '/equipment/models/ttk-165-eco.jpg' },
-    { name: 'Master DH752', capacity: '48 l / 24 h', airflow: '350 m³/h', use: 'zalanie i budowa', image: '/equipment/models/master-dh752.jpg' },
-    { name: 'Trotec Qube+', airflow: '180 m³/h', use: 'zalanie', image: '/equipment/models/qube-plus.jpg' }
-  ]}
-  highlights={[["50 l / 24 h", "wydajność osuszania"], ["90 m²", "zalecana powierzchnia"], ["580 m³/h", "przepływ powietrza"]]}
-  applications={[["Po zalaniu", "Pomagają osuszyć ściany, posadzki i wyposażenie po awarii lub zalaniu."], ["Remont i budowa", "Przyspieszają schnięcie tynków, wylewek, farb oraz prac wykończeniowych."], ["Dom i mieszkanie", "Ułatwiają obniżenie wilgotności w piwnicach, łazienkach i innych pomieszczeniach."], ["Duże powierzchnie", "Dobieramy rozwiązania do hal, magazynów i obiektów w trakcie prac."], ["Osuszanie warstw", "W razie potrzeby łączymy urządzenia z odpowiednim nawiewem powietrza."], ["Kontrola efektów", "Podpowiadamy, jak ustawić sprzęt i kiedy sprawdzić postęp osuszania."]]}
-  equipment={["osuszacze kondensacyjne", "osuszacze adsorpcyjne", "wentylatory wspomagające", "przedłużacze i akcesoria"]}
-  equipmentImage="/equipment/models/ttk-170-s.jpg"
-  equipmentImageAlt="Osuszacz powietrza Trotec TTK 170 S"
-/>
+<RentalPage {...osuszacze} nearby={linkiLokalne('osuszacze')} />
