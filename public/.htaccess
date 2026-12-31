@@ -7,6 +7,9 @@ AddDefaultCharset UTF-8
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Kopia starego WordPressa nie jest dostępna z internetu.
+RewriteRule ^_stary-wordpress- - [F,L]
+
 # HTTPS. Gdy przed serwerem stoi proxy, decyduje jego nagłówek (bez tego groziłaby pętla przekierowań).
 RewriteCond %{HTTP:X-Forwarded-Proto} =http
 RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,L]

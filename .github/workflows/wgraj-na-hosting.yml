@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       tryb:
-        description: "sprawdz = tylko test połączenia; wgraj = podmiana strony i usunięcie starego WordPressa"
+        description: "sprawdz = tylko test połączenia; wgraj = podmiana strony, stary WordPress do zablokowanego folderu"
         type: choice
         options: [sprawdz, wgraj]
         default: sprawdz
