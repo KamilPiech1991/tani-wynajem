@@ -1,7 +1,8 @@
 ---
 import RentalPage from '../components/RentalPage.astro';
 import { klimatyzatory } from '../data/uslugi';
-import { linkiLokalne } from '../data/lokalne';
+import { linkiLokalne, przewodnik } from '../data/lokalne';
+import { faqKlimatyzatory } from '../data/faq';
 ---
 
-<RentalPage {...klimatyzatory} nearby={linkiLokalne('klimatyzatory')} />
+<RentalPage {...klimatyzatory} metaTitle={`${klimatyzatory.title} – 300 zł / 7 dni`} metaDescription="Wynajem klimatyzatorów przenośnych w Warszawie do mieszkań i biur. Trotec PAC 3500 S 300 zł za 7 dni. Bez kaucji, z dowozem i wniesieniem. Tel. 505 370 405" guide={przewodnik('klimatyzatory')} nearby={linkiLokalne('klimatyzatory')} faq={faqKlimatyzatory} />

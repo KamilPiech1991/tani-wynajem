@@ -1,7 +1,8 @@
 ---
 import RentalPage from '../components/RentalPage.astro';
 import { osuszacze } from '../data/uslugi';
-import { linkiLokalne } from '../data/lokalne';
+import { linkiLokalne, przewodnik } from '../data/lokalne';
+import { faqOsuszacze } from '../data/faq';
 ---
 
-<RentalPage {...osuszacze} nearby={linkiLokalne('osuszacze')} />
+<RentalPage {...osuszacze} metaTitle={`${osuszacze.title} – 300 zł / 7 dni`} metaDescription="Wynajem osuszaczy powietrza w Warszawie: po zalaniu i na budowę. Trotec TTK 170 S 300 zł za 7 dni. Bez kaucji, z dowozem i wniesieniem. Tel. 505 370 405" guide={przewodnik('osuszacze')} nearby={linkiLokalne('osuszacze')} faq={faqOsuszacze} />

@@ -1,12 +1,19 @@
 ---
 import RentalPage from '../components/RentalPage.astro';
+import { faqWentylatory } from '../data/faq';
 ---
 
 <RentalPage
   heroImage="/hero/wentylatory.jpg"
   heroImageAlt="Uśmiechnięty technik przy wentylatorze osuszającym podłogę"
   heroImageMobilePosition="85% center"
-  title="Wynajem wentylatorów"
+  title="Wynajem wentylatorów Warszawa"
+  metaTitle="Wynajem wentylatorów Warszawa – 300 zł / 7 dni"
+  metaDescription="Wynajem wentylatorów przemysłowych i dmuchaw w Warszawie. Trotec TFV 30 S 300 zł za 7 dni. Bez kaucji, z dowozem i wniesieniem. Tel. 505 370 405"
+  ogImage="/og/wentylatory.jpg"
+  faq={faqWentylatory}
+  nearbyHeading="Sprzęt, który dobrze działa w zestawie."
+  nearby={[{ name: 'Wynajem osuszaczy powietrza Warszawa', href: '/wynajem-osuszaczy-powietrza-warszawa/' }, { name: 'Wynajem nagrzewnic Warszawa', href: '/wynajem-nagrzewnic-warszawa/' }, { name: 'Wynajem ozonatorów powietrza Warszawa', href: '/wynajem-ozonatorow-powietrza-warszawa/' }, { name: 'Pomiary wilgotności i ekspertyzy', href: '/pomiary-wilgotnosci-i-ekspertyzy/' }]}
   label="Wynajem wentylatorów"
   intro="Przemysłowe wentylatory i dmuchawy do cyrkulacji powietrza, szybszego schnięcia oraz wentylacji wymagających przestrzeni."
   overview="Właściwy przepływ powietrza potrafi znacząco przyspieszyć prace. Wypożyczamy mobilne wentylatory do wspierania osuszania, chłodzenia i wymiany powietrza w pomieszczeniach."

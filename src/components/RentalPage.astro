@@ -1,6 +1,8 @@
 ---
 import SiteHeader from './SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from './Faq.astro';
+import { schemaFaq, schemaUslugi, url, type Pytanie } from '../data/firma';
 
 interface Props {
   title: string;
@@ -27,18 +29,40 @@ interface Props {
   guide?: { heading: string; items: Array<[string, string]> };
   area?: { heading: string; text: string; towns: string[] };
   nearby?: Array<{ name: string; href: string }>;
+  nearbyHeading?: string;
+  ogImage?: string;
+  gdzie?: string;
+  lokalnie?: { heading: string; akapity: string[] };
+  miejscaSchema?: object[];
+  faq: Pytanie[];
+  faqHeading?: string;
 }
 
-const { title, label, intro, overview, price, model, models, highlights, applications, equipment, equipmentImage, equipmentImageAlt, equipmentImagePosition = 'center', accessoryImage, accessoryImageAlt, heroImage = '/hero-osuszanie.png', heroImageAlt = 'Profesjonalny sprzęt dostępny w wypożyczalni', heroImageMobilePosition = 'center', metaTitle, metaDescription, eyebrow = 'Warszawa i okolice · dostawa w 3 h', guide, area, nearby = [] } = Astro.props;
+const { title, label, intro, overview, price, model, models, highlights, applications, equipment, equipmentImage, equipmentImageAlt, equipmentImagePosition = 'center', accessoryImage, accessoryImageAlt, heroImage = '/hero/nagrzewnice.jpg', heroImageAlt = 'Profesjonalny sprzęt dostępny w wypożyczalni', heroImageMobilePosition = 'center', metaTitle, metaDescription, eyebrow = 'Warszawa i okolice · dostawa w 3 h', guide, area, nearby = [], nearbyHeading = 'Wynajem także w okolicach Warszawy.', ogImage, gdzie = 'w Warszawie i okolicach', lokalnie, miejscaSchema, faq, faqHeading = 'O co najczęściej pytacie?' } = Astro.props;
 const phone = '+48 505 370 405';
+const strona = url(Astro.url.pathname);
+const opis = metaDescription ?? intro;
+const czego = title.replace(/^Wynajem /, '').replace(/ (Warszawa|Legionowo|Piaseczno|Pruszków|Wołomin, Ząbki)$/, '');
+const fakty: Array<[string, string]> = [
+  ['Cena', `${model}: ${price.replace(' / ', ' za ')}`],
+  ['Dostawa', 'w 3 godziny od zgłoszenia'],
+  ['Koszt dostawy', '0 zł przy zamówieniach powyżej 500 zł'],
+  ['Kaucja', 'bez kaucji'],
+  ['Na miejscu', 'wniesienie i instruktaż obsługi'],
+  ['Zgłoszenia', phone]
+];
+const schema = [
+  schemaUslugi({ nazwa: title, rodzaj: `Wynajem ${czego}`, opis, strona, miejsca: miejscaSchema, obraz: equipmentImage, oferta: { model, cena: parseInt(price) } }),
+  schemaFaq(faq, strona)
+];
 ---
 
-<BaseLayout title={metaTitle ?? `${title} | Tani Wynajem`} description={metaDescription ?? intro}>
+<BaseLayout title={metaTitle ?? `${title} | Tani Wynajem`} description={opis} image={ogImage} okruszki={[[label, Astro.url.pathname]]} schema={schema}>
   <SiteHeader />
 
   <main>
     <section class="service-hero" style={`--hero-mobile-pos: ${heroImageMobilePosition}`}>
-      <img src={heroImage} alt={heroImageAlt} />
+      <img src={heroImage} alt={heroImageAlt} fetchpriority="high" />
       <div class="shell hero-content">
         <p class="crumb"><a href="/">Start</a><span>/</span>{label}</p>
         <div class="eyebrow hero-eyebrow">{eyebrow}</div>
@@ -47,6 +71,14 @@ const phone = '+48 505 370 405';
         <div class="hero-actions"><a class="button" href={`tel:${phone.replaceAll(' ', '')}`}>Zadzwoń i zapytaj</a><a class="button outline" href="/kontakt/">Wyślij zapytanie</a></div>
       </div>
       <div class="price-card"><span>Wynajem {model}</span><strong>{price}</strong><small>Pozostałe modele i zestawy — zapytaj o wycenę</small></div>
+    </section>
+
+    <section class="facts-section" aria-labelledby="fakty">
+      <div class="shell">
+        <h2 id="fakty">{title}: cena i warunki</h2>
+        <p>Tani Wynajem to wypożyczalnia {czego} działająca {gdzie}. Model {model} kosztuje {price.replace(' / ', ' za ')}, bez kaucji. Sprzęt dowozimy, wnosimy i pokazujemy, jak z niego korzystać.</p>
+        <dl>{fakty.map(([nazwa, wartosc]) => <div><dt>{nazwa}</dt><dd>{nazwa === 'Zgłoszenia' ? <a href={`tel:${phone.replaceAll(' ', '')}`}>{wartosc}</a> : wartosc}</dd></div>)}</dl>
+      </div>
     </section>
 
     <section class="intro-section">
@@ -104,6 +136,8 @@ const phone = '+48 505 370 405';
       </div>
     </section>
 
+    {lokalnie && <section class="local-section"><div class="shell local-grid"><div><div class="eyebrow dark">{eyebrow}</div><h2>{lokalnie.heading}</h2></div><div>{lokalnie.akapity.map(akapit => <p>{akapit}</p>)}</div></div></section>}
+
     {guide && <section class="guide-section"><div class="shell"><div class="eyebrow dark">warto wiedzieć</div><h2>{guide.heading}</h2><div class="guide-grid">{guide.items.map(([heading, text]) => <article><h3>{heading}</h3><p>{text}</p></article>)}</div></div></section>}
 
     <section class="equipment-section">
@@ -115,11 +149,13 @@ const phone = '+48 505 370 405';
 
     {accessoryImage && <section class="accessory-section"><figure class="shell accessory-figure"><img src={accessoryImage} alt={accessoryImageAlt} loading="lazy" /><figcaption><div class="eyebrow dark">wentylatory z rękawem</div><h2>Skieruj powietrze tam, gdzie go potrzebujesz.</h2><p>Zapytaj o wentylator z dopasowanym rękawem powietrznym. Pomożemy dobrać zestaw do miejsca pracy.</p></figcaption></figure></section>}
 
-    {(area || nearby.length > 0) && <section class="area-section"><div class="shell area-grid"><div><div class="eyebrow dark">gdzie działamy</div><h2>{area?.heading ?? 'Wynajem także w okolicach Warszawy.'}</h2>{area && <p>{area.text}</p>}</div><div>{area && <ul class="towns">{area.towns.map(town => <li>{town}</li>)}</ul>}{nearby.length > 0 && <nav class="nearby" aria-label="Inne lokalizacje">{nearby.map(item => <a href={item.href}>{item.name} <span aria-hidden="true">→</span></a>)}</nav>}</div></div></section>}
+    {(area || nearby.length > 0) && <section class="area-section"><div class="shell area-grid"><div><div class="eyebrow dark">{area || nearbyHeading.includes('okolicach') ? 'gdzie działamy' : 'zobacz też'}</div><h2>{area?.heading ?? nearbyHeading}</h2>{area && <p>{area.text}</p>}</div><div>{area && <ul class="towns">{area.towns.map(town => <li>{town}</li>)}</ul>}{nearby.length > 0 && <nav class="nearby" aria-label="Inne lokalizacje">{nearby.map(item => <a href={item.href}>{item.name} <span aria-hidden="true">→</span></a>)}</nav>}</div></div></section>}
 
     <section class="process-section">
       <div class="shell"><div class="eyebrow">jak to działa</div><h2>Prosty wynajem w trzech krokach.</h2><div class="process-grid"><article><b>01</b><h3>Opowiedz o sytuacji</h3><p>Telefonicznie ustalimy, czego potrzebujesz i na kiedy.</p></article><article><b>02</b><h3>Dobieramy zestaw</h3><p>Proponujemy sprzęt oraz dogodny okres wynajmu.</p></article><article><b>03</b><h3>Dostawa i wniesienie</h3><p>W 3 godziny dowozimy sprzęt, wnosimy go i pokazujemy obsługę.</p></article></div></div>
     </section>
+
+    <Faq heading={faqHeading} items={faq} />
 
     <section class="contact-section" id="kontakt"><div class="shell contact-box"><div><div class="eyebrow dark">potrzebujesz sprzętu szybko?</div><h2>Zapytaj o dostępność.</h2><p>Zadzwoń lub napisz — wrócimy z konkretną propozycją dla Twojej sytuacji.</p></div><div class="contact-actions"><a class="button" href={`tel:${phone.replaceAll(' ', '')}`}>Zadzwoń: {phone}</a><a class="mail" href="mailto:kontakt@tani-wynajem.com.pl">kontakt@tani-wynajem.com.pl</a></div></div></section>
   </main>
@@ -127,6 +163,9 @@ const phone = '+48 505 370 405';
   <footer class="footer"><div class="shell"><a class="brand" href="/"><svg class="logo-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g transform="rotate(-14.5 15.2 31)"><rect x="17.2" y="17.6" width="13.6" height="12" rx="1.2" fill="#d9ff42"/><rect x="17.2" y="7.8" width="9.4" height="8.6" rx="1.2" fill="#d9ff42"/><path d="M22.6 17.6v4.2h2.8v-4.2" fill="#061014"/><path d="M20.6 7.8v3h2.6v-3" fill="#061014"/><path d="M11 4.6h4.2V31h21" fill="none" stroke="#f6f7f2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="15.2" cy="33.2" r="4.1" fill="none" stroke="#f6f7f2" stroke-width="2.4"/><circle cx="15.2" cy="33.2" r="1.3" fill="#d9ff42"/></svg>tani<span>wynajem</span></a><span>© 2026 Tani Wynajem · Warszawa i okolice</span></div></footer>
 
   <style>
+    .facts-section{padding:84px 0 0;background:#fff;color:#071013}.facts-section h2{max-width:900px;margin:0;font-size:clamp(1.6rem,2.2vw,2.3rem);font-weight:500;letter-spacing:-.05em;line-height:1.1}.facts-section p{max-width:760px;margin:16px 0 0;color:#526064;font-size:1.05rem;line-height:1.7}.facts-section dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:34px 0 0;border-bottom:1px solid #c9dad8}.facts-section dl div{padding:16px 0;border-top:1px solid #c9dad8}.facts-section dt{color:#526064;font-size:.82rem}.facts-section dd{margin:4px 0 0;font-weight:600}.facts-section dd a{color:inherit}
+    .local-section{padding:90px 0 0;background:#fff;color:#071013}.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.local-section h2{margin:0;font-size:clamp(2rem,3vw,3.2rem);font-weight:500;letter-spacing:-.06em;line-height:1.02}.local-section p{margin:0 0 18px;color:#526064;line-height:1.75}
+    @media(max-width:850px){.facts-section{padding-top:60px}.facts-section dl{grid-template-columns:repeat(2,1fr)}.local-section{padding-top:64px}.local-grid{grid-template-columns:1fr;gap:26px}}@media(max-width:560px){.facts-section dl{grid-template-columns:1fr}}
     .guide-section,.area-section{background:#fff;color:#071013}.guide-section{padding:90px 0 0}.area-section{padding:0 0 90px}.guide-section h2,.area-section h2{max-width:740px;margin:0;font-size:clamp(2rem,3vw,3.2rem);font-weight:500;letter-spacing:-.06em;line-height:1.02}
     .guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:38px 60px;margin-top:42px}.guide-grid article{padding-top:20px;border-top:1px solid #c9dad8}.guide-grid h3{margin:0;font-size:1.2rem;font-weight:600;letter-spacing:-.03em;line-height:1.25}.guide-grid p,.area-section p{margin:12px 0 0;color:#526064;line-height:1.7}
     .area-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.towns{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.towns li{padding:8px 13px;border:1px solid #c9dad8;font-size:.88rem}.nearby{display:grid}.towns + .nearby{margin-top:30px}.nearby a{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #c9dad8;color:#071013;font-weight:500;text-decoration:none}.nearby a:last-child{border-bottom:1px solid #c9dad8}.nearby a:hover{text-decoration:underline;text-underline-offset:4px}

@@ -1,16 +1,34 @@
 ---
+import { firma, schemaFirmy, schemaOkruszkow } from '../data/firma';
+
 interface Props {
   title: string;
   description: string;
   image?: string;
   canonical?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
+  okruszki?: Array<[nazwa: string, sciezka: string]>;
+  schema?: object[];
 }
 
-const { title, description, image = '/hero-osuszanie.png', canonical, type = 'website' } = Astro.props;
+const { title, description, image = '/og/osuszanie.jpg', canonical, type = 'website', noindex = false, okruszki = [], schema = [] } = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://tani-wynajem.com.pl');
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
 const imageUrl = new URL(image, siteUrl).toString();
+const graf = noindex ? null : {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...schemaFirmy,
+    {
+      '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: title, description, inLanguage: 'pl-PL', dateModified: firma.aktualizacja,
+      isPartOf: { '@id': `${firma.adresWww}/#strona` }, about: { '@id': `${firma.adresWww}/#firma` }, primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl },
+      ...(okruszki.length > 0 && { breadcrumb: { '@id': `${canonicalUrl}#okruszki` } })
+    },
+    ...(okruszki.length > 0 ? [schemaOkruszkow([['Start', '/'], ...okruszki], canonicalUrl)] : []),
+    ...schema
+  ]
+};
 ---
 
 <!doctype html>
@@ -19,10 +37,11 @@ const imageUrl = new URL(image, siteUrl).toString();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
     <meta name="theme-color" content="#061014" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="preload" href="/fonts/FixelText-Medium.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="Tani Wynajem" />
     <meta property="og:type" content={type} />
@@ -36,6 +55,7 @@ const imageUrl = new URL(image, siteUrl).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <title>{title}</title>
+    {graf && <script type="application/ld+json" is:inline set:html={JSON.stringify(graf).replaceAll('<', '\\u003c')} />}
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23061014'/%3E%3Cg transform='rotate%28-14.5 15.2 31%29'%3E%3Crect x='17.2' y='17.6' width='13.6' height='12' rx='1.2' fill='%23d9ff42'/%3E%3Crect x='17.2' y='7.8' width='9.4' height='8.6' rx='1.2' fill='%23d9ff42'/%3E%3Cpath d='M22.6 17.6v4.2h2.8v-4.2' fill='%23061014'/%3E%3Cpath d='M20.6 7.8v3h2.6v-3' fill='%23061014'/%3E%3Cpath d='M11 4.6h4.2V31h21' fill='none' stroke='%23f6f7f2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Ccircle cx='15.2' cy='33.2' r='4.1' fill='none' stroke='%23f6f7f2' stroke-width='2.4'/%3E%3Ccircle cx='15.2' cy='33.2' r='1.3' fill='%23d9ff42'/%3E%3C/svg%3E" />
   </head>
   <body><slot /><p class="fine-print"><span>*</span> Bezpłatna dostawa dotyczy zamówień o wartości powyżej 500 zł.</p></body>

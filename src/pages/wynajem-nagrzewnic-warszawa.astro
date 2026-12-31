@@ -1,9 +1,16 @@
 ---
 import RentalPage from '../components/RentalPage.astro';
+import { faqNagrzewnice } from '../data/faq';
 ---
 
 <RentalPage
-  title="Wynajem nagrzewnic"
+  title="Wynajem nagrzewnic Warszawa"
+  metaTitle="Wynajem nagrzewnic Warszawa – 300 zł / 7 dni"
+  metaDescription="Wynajem nagrzewnic elektrycznych i olejowych w Warszawie, od 1,5 do 15 kW. Trotec TDS 50 R 300 zł za 7 dni. Bez kaucji, z dowozem i wniesieniem. Tel. 505 370 405"
+  ogImage="/og/osuszanie.jpg"
+  faq={faqNagrzewnice}
+  nearbyHeading="Sprzęt, który dobrze działa w zestawie."
+  nearby={[{ name: 'Wynajem osuszaczy powietrza Warszawa', href: '/wynajem-osuszaczy-powietrza-warszawa/' }, { name: 'Wynajem wentylatorów Warszawa', href: '/wynajem-wentylatorow-warszawa/' }, { name: 'Wynajem ozonatorów powietrza Warszawa', href: '/wynajem-ozonatorow-powietrza-warszawa/' }, { name: 'Pomiary wilgotności i ekspertyzy', href: '/pomiary-wilgotnosci-i-ekspertyzy/' }]}
   label="Wynajem nagrzewnic"
   intro="Nagrzewnice elektryczne i olejowe do remontów, hal, magazynów i prac wykonywanych w chłodnych warunkach."
   overview="Ciepło tam, gdzie jest potrzebne — bez konieczności zakupu urządzenia. Doradzimy rodzaj nagrzewnicy, jej moc oraz potrzebne akcesoria do konkretnego obiektu i terminu prac."

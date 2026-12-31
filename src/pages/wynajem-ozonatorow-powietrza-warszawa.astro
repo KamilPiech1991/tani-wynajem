@@ -1,12 +1,19 @@
 ---
 import RentalPage from '../components/RentalPage.astro';
+import { faqOzonatory } from '../data/faq';
 ---
 
 <RentalPage
   heroImage="/hero/ozonatory.jpg"
   heroImageAlt="Uśmiechnięty technik ustawia ozonator w jasnym mieszkaniu"
   heroImageMobilePosition="76% center"
-  title="Wynajem ozonatorów"
+  title="Wynajem ozonatorów powietrza Warszawa"
+  metaTitle="Wynajem ozonatorów powietrza Warszawa – 300 zł / 7 dni"
+  metaDescription="Wynajem ozonatorów powietrza w Warszawie do mieszkań i aut. Trotec Airozon 28 ECO 300 zł za 7 dni. Bez kaucji, z dowozem i wniesieniem. Tel. 505 370 405"
+  ogImage="/og/ozonatory.jpg"
+  faq={faqOzonatory}
+  nearbyHeading="Sprzęt, który dobrze działa w zestawie."
+  nearby={[{ name: 'Wynajem osuszaczy powietrza Warszawa', href: '/wynajem-osuszaczy-powietrza-warszawa/' }, { name: 'Wynajem nagrzewnic Warszawa', href: '/wynajem-nagrzewnic-warszawa/' }, { name: 'Wynajem wentylatorów Warszawa', href: '/wynajem-wentylatorow-warszawa/' }, { name: 'Pomiary wilgotności i ekspertyzy', href: '/pomiary-wilgotnosci-i-ekspertyzy/' }]}
   label="Ozonatory"
   intro="Ozonatory do neutralizacji nieprzyjemnych zapachów oraz przygotowania pomieszczeń i pojazdów do dalszego użytkowania."
   overview="Dobierzemy wydajność urządzenia do wielkości przestrzeni i podpowiemy, jak bezpiecznie przygotować miejsce do ozonowania. Przed uruchomieniem sprzętu zawsze należy zapewnić pustą, odpowiednio zabezpieczoną przestrzeń."

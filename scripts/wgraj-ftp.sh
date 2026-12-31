@@ -104,6 +104,8 @@ lustro='mirror -R --no-perms --ignore-time --exclude ^\.htaccess$'
 zgodne=nie
 for proba in 1 2 3 4 5 6 7 8; do
   echo "$lustro dist/ ." | ftp_cmd
+  # Lustro porównuje tylko rozmiary, więc zmianę bez różnicy w długości by pominęło. Pliki tekstowe wgrywamy zawsze.
+  [[ $proba -gt 1 ]] || (cd dist && find . -type f \( -name '*.html' -o -name '*.php' -o -name '*.txt' -o -name '*.xml' -o -name '*.json' \) -printf 'put "dist/%P" -o "%P"\n') | ftp_cmd > /dev/null
   echo "$lustro --dry-run dist/ ." | ftp_cmd > "$tmp/roznice"
   if [[ ! -s "$tmp/roznice" ]]; then zgodne=tak; break; fi
   echo "Próba $proba: niepełne pliki: $(wc -l < "$tmp/roznice"). Ponawiam."

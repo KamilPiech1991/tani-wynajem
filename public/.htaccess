@@ -10,6 +10,36 @@ RewriteEngine On
 # Kopia starego WordPressa nie jest dostępna z internetu.
 RewriteRule ^_stary-wordpress- - [F,L]
 
+# Stare adresy z WordPressa. Są przed HTTPS i www, żeby każdy trafiał do celu jednym przekierowaniem.
+# Strony usług i lokalne mają te same adresy co dawniej, więc przekierowań nie potrzebują.
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2486(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-klimatyzatorow-legionowo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2507(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-klimatyzatorow-piaseczno/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2521(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-klimatyzatorow-pruszkow/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2371(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-klimatyzatorow-warszawa/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2465(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-klimatyzatorow-wolomin-zabki/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2419(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-osuszaczy-powietrza-legionowo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2430(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-osuszaczy-powietrza-piaseczno/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2446(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-osuszaczy-powietrza-pruszkow/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2257(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-osuszaczy-powietrza-warszawa/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=2404(&|$)
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/wynajem-osuszaczy-powietrza-wolomin-zabki/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|author|attachment_id|s|feed)=
+RewriteRule ^(index\.php)?$ https://tani-wynajem.com.pl/ [R=301,L,QSD]
+RewriteCond %{THE_REQUEST} \s/+index\.(html|php)[?\s]
+RewriteRule ^index\.(html|php)$ https://tani-wynajem.com.pl/ [R=301,L]
+RewriteRule ^(wp-sitemap.*|sitemap_index|(page|post|category|author)-sitemap[0-9]*)\.xml$ https://tani-wynajem.com.pl/sitemap.xml [R=301,L]
+RewriteRule ^(blog|elementor-hf|author|category|tag|comments|page/[0-9]+)(/.*)?$ https://tani-wynajem.com.pl/ [R=301,L]
+RewriteRule ^(.+/)?(feed|embed|amp)(/(rss2?|atom|rdf))?/?$ https://tani-wynajem.com.pl/$1 [R=301,L]
+
 # HTTPS. Gdy przed serwerem stoi proxy, decyduje jego nagłówek (bez tego groziłaby pętla przekierowań).
 RewriteCond %{HTTP:X-Forwarded-Proto} =http
 RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,L]
@@ -21,14 +51,14 @@ RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,
 # Jeden adres: bez www.
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(?!\.well-known/) https://tani-wynajem.com.pl%{REQUEST_URI} [R=301,L]
-
-# Stare adresy z WordPressa. Podstrony lokalne istnieją na nowej stronie pod tymi samymi adresami.
-RewriteRule ^(blog|elementor-hf)(/.*)?$ https://tani-wynajem.com.pl/ [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 <FilesMatch "\.html$">
 Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(txt|xml)$">
+Header set Cache-Control "max-age=3600"
 </FilesMatch>
 </IfModule>
